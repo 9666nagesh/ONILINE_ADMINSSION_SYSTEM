@@ -5,6 +5,10 @@ from reportlab.lib.pagesizes import A4
 from reportlab.pdfgen import canvas
 
 app = Flask(__name__)
+# ---------- FILE UPLOAD CONFIG ----------
+app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024  # 5 MB total
+app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
+
 app.secret_key = "rgv_admission_secret"
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -81,10 +85,17 @@ def create_default_admin():
 def save_file(file, tag, app_id):
     if not file or file.filename == "":
         return None
-    name = f"{app_id}_{tag}_{file.filename}"
+
+    filename = file.filename.replace(" ", "_")
+    name = f"{app_id}_{tag}_{filename}"
     path = os.path.join(UPLOAD_FOLDER, name)
-    file.save(path)
-    return f"/static/uploads/{name}"
+
+    try:
+        file.save(path)
+        return f"/static/uploads/{name}"
+    except Exception as e:
+        print("File upload error:", e)
+        return None
 
 # ---------------- PAGES ----------------
 @app.route("/")
