@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Dashboard | RGV Engineering College</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:#0f2027;color:#fff;min-height:100vh}
+header{background:#081a22;padding:15px 40px;display:flex;justify-content:space-between;align-items:center}
+header h1{color:#00eaff}
+
+.header-controls{display:flex;gap:15px}
+.home-btn,.logout-btn{
+  padding:10px 22px;border-radius:25px;font-weight:600;border:none;
+  cursor:pointer;display:flex;gap:8px;align-items:center
+}
+.home-btn{background:linear-gradient(90deg,#00eaff,#00ffa6);color:#000}
+.logout-btn{background:#ff4d4d;color:#fff}
+
+.container{padding:40px}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  background:rgba(255,255,255,.08);
+  border-radius:15px;
+  overflow:hidden
+}
+
+th,td{padding:15px}
+th{background:#081a22}
+tr:nth-child(even){background:rgba(255,255,255,.05)}
+
+.status{padding:6px 14px;border-radius:20px;font-weight:600}
+.Pending{background:#ffa500;color:#000}
+.Approved{background:#00ffa6;color:#000}
+.Rejected{background:#ff4d4d;color:#fff}
+
+.action-btn{
+  padding:6px 12px;border:none;border-radius:8px;
+  font-weight:600;cursor:pointer;margin-right:4px
+}
+.view{background:#fff}
+.approve{background:#00ffa6}
+.reject{background:#ff4d4d;color:#fff}
+
+/* Modal */
+.modal{
+  display:none;position:fixed;inset:0;
+  background:rgba(0,0,0,.7);
+  justify-content:center;align-items:center;
+  z-index:1000
+}
+
+.modal-content{
+  background:#081a22;padding:30px;
+  border-radius:15px;width:100%;max-width:850px;
+  max-height:90vh;overflow-y:auto
+}
+
+.modal-header{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:15px
+}
+
+.close-btn{
+  background:none;border:none;color:#fff;
+  font-size:22px;cursor:pointer
+}
+
+.section-title{
+  margin:20px 0 10px;
+  color:#00eaff;
+  font-size:18px
+}
+
+.details-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px
+}
+
+.details-grid p{font-size:14px}
+
+.doc-links a{
+  color:#00eaff;
+  text-decoration:none;
+  display:block;
+  margin-bottom:6px
+}
+
+textarea{
+  width:100%;height:120px;
+  border-radius:8px;padding:10px;
+  border:none;outline:none
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Admin Dashboard</h1>
+  <div class="header-controls">
+    <button class="home-btn" onclick="openPasswordModal()">
+      <i class="fas fa-key"></i> Change Password
+    </button>
+    <a href="/" class="home-btn"><i class="fas fa-home"></i> Home</a>
+    <a href="/admin/logout" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+  </div>
+</header>
+
+<div class="container">
+<!-- i added this-->
+<div style="margin-bottom:20px;display:flex;gap:10px">
+  <button class="home-btn" onclick="loadApplications()">
+  All
+</button>
+
+<button class="home-btn" onclick="loadApplications('Pending')">
+  Pending (<span id="pendingCount">0</span>)
+</button>
+
+<button class="home-btn" onclick="loadApplications('Approved')">
+  Approved (<span id="approvedCount">0</span>)
+</button>
+
+<button class="home-btn" onclick="loadApplications('Rejected')">
+  Rejected (<span id="rejectedCount">0</span>)
+</button>
+
+<button class="home-btn" onclick="loadDeleted()">
+  Deleted (<span id="deletedCount">0</span>)
+</button>
+
+</div>
+
+<input
+  type="text"
+  id="searchInput"
+  placeholder="Search by Application ID or Mobile"
+  autocomplete="off"
+  style="padding:10px;border-radius:8px;width:300px;margin-bottom:15px"
+  onkeyup="searchApplications()"
+/>
+
+
+
+<table>
+<thead>
+<tr>
+  <th>ID</th><th>Name</th><th>Branch</th>
+  <th>Mobile</th><th>Status</th><th>Action</th>
+</tr>
+</thead>
+<tbody id="applicationsTable"></tbody>
+</table>
+</div>
+
+<!-- DETAILS MODAL -->
+<div class="modal" id="detailsModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>Student Full Details</h2>
+      <button class="close-btn" onclick="closeDetails()">&times;</button>
+    </div>
+
+    <div class="section-title">Personal & Parent Details</div>
+    <div class="details-grid" id="personalDetails"></div>
+
+    <div class="section-title">Academic Details</div>
+    <div class="details-grid" id="academicDetails"></div>
+
+    <div class="section-title">Uploaded Documents</div>
+    <div class="doc-links" id="documentsBody"></div>
+  </div>
+</div>
+
+<!-- REMARK MODAL -->
+<div class="modal" id="remarkModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>Admin Remarks</h2>
+      <button class="close-btn" onclick="closeRemark()">&times;</button>
+    </div>
+    <textarea id="remarkText" placeholder="Enter verification remarks..."></textarea><br><br>
+    <button class="home-btn" onclick="submitRemark()">Submit</button>
+  </div>
+</div>
+
+<!-- PASSWORD MODAL -->
+<div class="modal" id="passwordModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>Change Password</h2>
+      <button class="close-btn" onclick="closePasswordModal()">&times;</button>
+    </div>
+    <input type="password" id="oldPassword" placeholder="Current Password"><br><br>
+    <input type="password" id="newPassword" placeholder="New Password"><br><br>
+    <input type="password" id="confirmPassword" placeholder="Confirm Password"><br><br>
+    <button class="home-btn" onclick="changePassword()">Update</button>
+  </div>
+</div>
+
+<script>
+let currentAppId="", currentStatus="";
+
+async function loadApplications(status=null){
+  let url = "/api/admin/applications";
+  if(status) url += `?status=${status}`;
+
+  const res = await fetch(url);
+  const data = await res.json();
+  renderTable(data);
+}
+
+async function loadDeleted(){
+  const res = await fetch("/api/admin/applications?deleted=1");
+  const data = await res.json();
+  renderTable(data);
+}
+
+function renderTable(data){
+  const tbody = document.getElementById("applicationsTable");
+  tbody.innerHTML = "";
+
+  data.forEach(a=>{
+    tbody.innerHTML += `
+      <tr>
+        <td>${a.application_id}</td>
+        <td>${a.full_name}</td>
+        <td>${a.branch}</td>
+        <td>${a.mobile}</td>
+        <td><span class="status ${a.status}">${a.status}</span></td>
+        <td>
+          <button class="action-btn view" onclick="viewDetails('${a.application_id}')">View</button>
+          <button class="action-btn approve" onclick="openRemark('${a.application_id}','Approved')">Approve</button>
+          <button class="action-btn reject" onclick="openRemark('${a.application_id}','Rejected')">Reject</button>
+          <button class="action-btn reject" onclick="deleteApp('${a.application_id}')">Delete</button>
+          <a class="action-btn view" href="/api/admin/application/${a.application_id}/pdf" target="_blank">PDF</a>
+        </td>
+      </tr>
+    `;
+  });
+}
+
+
+async function viewDetails(appId){
+  const res = await fetch(`/api/admin/application/${appId}`);
+  const data = await res.json();
+  const s=data.student,a=data.academics,d=data.documents;
+
+  personalDetails.innerHTML=`
+    <p><b>Name:</b> ${s.full_name}</p>
+    <p><b>Gender:</b> ${s.gender}</p>
+    <p><b>DOB:</b> ${s.dob}</p>
+    <p><b>Nationality:</b> ${s.nationality}</p>
+    <p><b>Aadhaar:</b> ${s.aadhaar_number}</p>
+    <p><b>Mobile:</b> ${s.mobile}</p>
+    <p><b>Email:</b> ${s.email}</p>
+    <p><b>Parent Mobile:</b> ${s.parent_mobile}</p>
+    <p><b>Father:</b> ${s.father_name}</p>
+    <p><b>Mother:</b> ${s.mother_name}</p>
+    <p><b>Income:</b> ${s.annual_income}</p>
+    <p><b>Address:</b> ${s.address}</p>
+    <p><b>Branch:</b> ${s.branch}</p>
+    <p><b>Status:</b> ${s.status}</p>
+    <p><b>Remarks:</b> ${s.remarks || "—"}</p>
+  `;
+
+  academicDetails.innerHTML=`
+    <p><b>SSC Borad(Year):</b> ${a.ssc_board} (${a.ssc_year})</p>
+    <p><b>SSC Roll:</b> ${a.ssc_roll}</p>
+    <p><b>Inter Board(Year):</b> ${a.inter_board} (${a.inter_year})</p>
+    <p><b>Inter Roll:</b> ${a.inter_roll}</p>
+  `;
+
+  documentsBody.innerHTML=`
+    ${d.photo?`<a href="${d.photo}" target="_blank">Photo</a>`:""}
+    ${d.signature?`<a href="${d.signature}" target="_blank">Signature</a>`:""}
+    ${d.ssc_marks?`<a href="${d.ssc_marks}" target="_blank">SSC Marksheet</a>`:""}
+    ${d.inter_marks?`<a href="${d.inter_marks}" target="_blank">Inter Marksheet</a>`:""}
+    ${d.aadhaar?`<a href="${d.aadhaar}" target="_blank">Aadhaar</a>`:""}
+  `;
+
+  detailsModal.style.display="flex";
+}
+
+function openRemark(id,status){
+  currentAppId=id; currentStatus=status;
+  remarkText.value="";
+  remarkModal.style.display="flex";
+}
+function closeRemark(){remarkModal.style.display="none";}
+function closeDetails(){detailsModal.style.display="none";}
+function openPasswordModal(){passwordModal.style.display="flex";}
+function closePasswordModal(){passwordModal.style.display="none";}
+
+async function submitRemark(){
+  await fetch("/api/admin/update-status",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({
+      application_id:currentAppId,
+      status:currentStatus,
+      remarks:remarkText.value
+    })
+  });
+  remarkModal.style.display="none";
+  loadApplications();
+}
+
+async function changePassword(){
+  if(newPassword.value !== confirmPassword.value){
+    alert("Passwords do not match");
+    return;
+  }
+
+  const res = await fetch("/api/admin/change-password", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      old_password: oldPassword.value,
+      new_password: newPassword.value
+    })
+  });
+
+  const data = await res.json();
+
+  if(data.success){
+    alert("Password changed successfully. Please login again.");
+    location = "/admin/logout";
+  } else {
+    alert(data.message || "Password change failed");
+  }
+}
+
+
+async function deleteApp(appId){
+  if(!confirm("Are you sure you want to delete this application?")) return;
+
+  await fetch(`/api/admin/delete/${appId}`,{method:"POST"});
+  loadApplications();
+}
+
+//i added this for count
+async function loadCounts(){
+  const res = await fetch("/api/admin/counts");
+  const data = await res.json();
+
+  pendingCount.innerText = data.Pending || 0;
+  approvedCount.innerText = data.Approved || 0;
+  rejectedCount.innerText = data.Rejected || 0;
+  deletedCount.innerText = data.Deleted || 0;
+}
+
+// i adde₫this for search
+
+async function searchApplications() {
+    const value = searchInput.value.trim();
+
+    let url = "/api/admin/applications";
+    if (value !== "") {
+        url += `?search=${encodeURIComponent(value)}`;
+    }
+
+    const res = await fetch(url);
+    const data = await res.json();
+    renderTable(data);
+}
+
+
+
+
+loadApplications();
+loadCounts();
+searchApplications()
+
+</script>
+
+</body>
+</html>

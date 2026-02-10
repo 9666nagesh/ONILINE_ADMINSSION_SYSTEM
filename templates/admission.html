@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admission | RGV Engineering College</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+    body {
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      min-height: 100vh;
+    }
+
+    header {
+      background: rgba(0, 0, 0, 0.5);
+      padding: 15px 60px;
+      position: sticky;
+      top: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+
+    header h1 {
+      color: #00eaff;
+      font-size: 26px;
+    }
+
+    /* Home Button Styling */
+    .home-btn {
+      display: inline-block;
+      padding: 10px 25px;
+      background: linear-gradient(90deg, #00eaff, #00ffa6);
+      color: #000;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: transform 0.3s, box-shadow 0.3s;
+      border: none;
+      cursor: pointer;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .home-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 15px rgba(0, 234, 255, 0.4);
+    }
+
+    .home-btn i {
+      font-size: 16px;
+    }
+
+    .container {
+      padding: 60px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .container h2 {
+      text-align: center;
+      font-size: 36px;
+      color: #ffdd00;
+      margin-bottom: 40px;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+      margin-bottom: 70px;
+    }
+
+    .step {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 25px;
+      border-radius: 20px;
+      text-align: center;
+      transition: transform 0.4s;
+    }
+
+    .step:hover { transform: translateY(-12px); }
+
+    .step i {
+      font-size: 40px;
+      color: #00ffa6;
+      margin-bottom: 15px;
+    }
+
+    .step h3 { color: #00eaff; margin-bottom: 10px; }
+
+    .step p { font-size: 14px; line-height: 1.7; }
+
+    .eligibility {
+      margin-top: 60px;
+    }
+
+    .eligibility h3 {
+      font-size: 30px;
+      color: #00eaff;
+      margin-bottom: 25px;
+      text-align: center;
+    }
+
+    .eligibility ul {
+      max-width: 800px;
+      margin: auto;
+      list-style: none;
+    }
+
+    .eligibility ul li {
+      background: rgba(255, 255, 255, 0.07);
+      margin-bottom: 15px;
+      padding: 15px 20px;
+      border-radius: 12px;
+      font-size: 15px;
+    }
+
+    .branches {
+      margin-top: 70px;
+      text-align: center;
+    }
+
+    .branches h3 {
+      font-size: 30px;
+      color: #00eaff;
+      margin-bottom: 25px;
+    }
+
+    .branches span {
+      display: inline-block;
+      margin: 10px;
+      padding: 12px 25px;
+      border-radius: 25px;
+      background: linear-gradient(90deg, #00eaff, #00ffa6);
+      color: #000;
+      font-weight: 600;
+    }
+
+    .cta {
+      margin-top: 80px;
+      text-align: center;
+    }
+
+    .cta h3 {
+      font-size: 28px;
+      color: #ffdd00;
+      margin-bottom: 15px;
+    }
+
+    .cta p { margin-bottom: 25px; }
+
+    .cta a {
+      display: inline-block;
+      padding: 14px 35px;
+      border-radius: 30px;
+      background: linear-gradient(90deg, #00eaff, #00ffa6);
+      color: #000;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.3s;
+      margin: 0 10px;
+    }
+
+    .cta a:hover { transform: scale(1.1); }
+
+    footer {
+      margin-top: 60px;
+      text-align: center;
+      padding: 15px;
+      background: #081a22;
+      font-size: 14px;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 900px) {
+      header {
+        padding: 15px 30px;
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+      }
+      
+      .header-content {
+        flex-direction: column;
+        gap: 15px;
+      }
+      
+      .home-btn {
+        align-self: center;
+      }
+      
+      .container {
+        padding: 40px 30px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      header h1 {
+        font-size: 22px;
+      }
+      
+      .container h2 {
+        font-size: 28px;
+      }
+      
+      .home-btn {
+        padding: 8px 20px;
+        font-size: 14px;
+      }
+      
+      .step {
+        padding: 20px;
+      }
+      
+      .eligibility h3 {
+        font-size: 24px;
+      }
+      
+      .branches h3 {
+        font-size: 24px;
+      }
+      
+      .branches span {
+        padding: 10px 20px;
+        font-size: 14px;
+      }
+      
+      .cta a {
+        padding: 12px 25px;
+        margin: 5px;
+        font-size: 14px;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+
+  <header>
+    <div class="header-content">
+      <h1>RGV Engineering College – Admissions</h1>
+      <a href="/" class="home-btn">
+        <i class="fas fa-home"></i> Home
+      </a>
+    </div>
+  </header>
+
+  <div class="container">
+    <h2>B.Tech Admission Process</h2>
+
+    <div class="steps">
+      <div class="step">
+        <i class="fas fa-user-edit"></i>
+        <h3>Step 1: Register</h3>
+        <p>Create your admission account and fill in personal details.</p>
+      </div>
+
+      <div class="step">
+        <i class="fas fa-file-alt"></i>
+        <h3>Step 2: Application</h3>
+        <p>Complete academic information and upload required documents.</p>
+      </div>
+
+      <div class="step">
+        <i class="fas fa-check-circle"></i>
+        <h3>Step 3: Verification</h3>
+        <p>Our admission team verifies your application details.</p>
+      </div>
+
+      <div class="step">
+        <i class="fas fa-graduation-cap"></i>
+        <h3>Step 4: Admission</h3>
+        <p>Get admission confirmation and join Engineering College.</p>
+      </div>
+    </div>
+
+    <div class="eligibility">
+      <h3>Eligibility Criteria</h3>
+      <ul>
+        <li>Passed 10+2 with Mathematics, Physics, and Chemistry</li>
+        <li>Minimum 50% aggregate marks (45% for reserved categories)</li>
+        <li>Valid entrance exam score (JEE / EAMCET / CET)</li>
+        <li>Age should be within the limits prescribed by authorities</li>
+      </ul>
+    </div>
+
+    <div class="branches">
+      <h3>Available Branches</h3>
+      <span>CSE</span>
+      <span>ECE</span>
+      <span>AIML</span>
+      <span>EEE</span>
+      <span>CIVIL</span>
+      <span>MECH</span>
+    </div>
+
+    <div class="cta">
+      <h3>Start Your Engineering Journey</h3>
+      <p>Apply now and secure your future with Engineering College.</p>
+      <a href="/apply_for_admission">Apply for Admission</a>
+      <!--<a href="index.html">Home</a> -->
+    </div>
+
+  </div>
+
+  <footer>
+    © 2025 RGV Engineering College | Admissions
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Application Status | RGV Engineering College</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+/* ⚠️ UI STYLES UNCHANGED */
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);color:#fff;min-height:100vh}
+header{background:rgba(0,0,0,.5);padding:15px 60px;display:flex;justify-content:space-between}
+header h1{color:#00eaff;font-size:26px}
+.home-btn{padding:10px 25px;background:linear-gradient(90deg,#00eaff,#00ffa6);color:#000;border-radius:25px;text-decoration:none;font-weight:600}
+.container{padding:60px;max-width:900px;margin:auto}
+.status-container{background:rgba(255,255,255,.08);border-radius:20px;padding:40px;margin-top:30px}
+.search-box{background:rgba(0,0,0,.2);padding:25px;border-radius:15px;margin-bottom:30px}
+.input-group{display:flex;gap:15px}
+.input-group input{flex:1;padding:12px;border-radius:10px;border:none}
+.search-btn{padding:12px 30px;background:linear-gradient(90deg,#00eaff,#00ffa6);border:none;border-radius:10px;font-weight:600}
+.status-card{display:none;background:rgba(0,0,0,.2);border-radius:15px;padding:30px;margin-top:20px;border-left:5px solid #00ffa6}
+.status-badge{padding:8px 20px;border-radius:20px;font-weight:600}
+.status-pending{background:#ffa500;color:#000}
+.status-approved{background:#00ffa6;color:#000}
+.status-rejected{background:#ff4d4d;color:#fff}
+.no-result{display:none;text-align:center;color:#ff6b6b;margin-top:30px}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Application Status Check</h1>
+  <a href="/" class="home-btn"><i class="fas fa-home"></i> Home</a>
+</header>
+
+<div class="container">
+<h2 style="text-align:center;color:#ffdd00;margin-bottom:30px">Check Your Application Status</h2>
+
+<div class="status-container">
+
+  <div class="search-box">
+    <p style="color:#00eaff;margin-bottom:15px">
+      Enter your Application ID and Mobile Number
+    </p>
+    <div class="input-group">
+      <input type="text" id="applicationId" placeholder="Application ID">
+      <input type="text" id="mobileNumber" placeholder="Mobile Number">
+    </div>
+    <br>
+    <button class="search-btn" onclick="checkStatus()">
+      <i class="fas fa-search"></i> Check Status
+    </button>
+  </div>
+
+  <div class="no-result" id="noResult">
+    <h3>Application Not Found</h3>
+    <p>Please check Application ID and Mobile Number</p>
+  </div>
+
+  <div class="status-card" id="statusCard">
+    <h3 id="appIdDisplay"></h3>
+    <p><strong>Name:</strong> <span id="applicantName"></span></p>
+    <p><strong>Branch:</strong> <span id="appliedBranch"></span></p>
+    <p><strong>Applied Date:</strong> <span id="appliedDate"></span></p>
+    <p><strong>Last Updated:</strong> <span id="lastUpdated"></span></p>
+    <p><strong>Remarks:</strong> <span id="remarks"></span></p>
+
+    <br>
+    <span id="statusBadge" class="status-badge"></span>
+  </div>
+
+</div>
+</div>
+
+<footer style="margin-top:60px;text-align:center;padding:15px;background:#081a22">
+© 2025 RGV Engineering College
+</footer>
+
+<script>
+async function checkStatus() {
+  const appId = document.getElementById("applicationId").value.trim();
+  const mobile = document.getElementById("mobileNumber").value.trim();
+
+  const card = document.getElementById("statusCard");
+  const noResult = document.getElementById("noResult");
+
+  card.style.display = "none";
+  noResult.style.display = "none";
+
+  if (!appId || !mobile) {
+    alert("Please enter both Application ID and Mobile Number");
+    return;
+  }
+
+  try {
+    const response = await fetch("/api/status", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        applicationId: appId,
+        mobile: mobile
+      })
+    });
+
+    const data = await response.json();
+
+    if (!data.found) {
+      noResult.style.display = "block";
+      return;
+    }
+
+    document.getElementById("appIdDisplay").innerText =
+      "Application ID: " + data.application_id;
+
+    document.getElementById("applicantName").innerText = data.full_name;
+    document.getElementById("appliedBranch").innerText = data.branch;
+    document.getElementById("appliedDate").innerText = data.applied_date;
+    document.getElementById("lastUpdated").innerText = data.last_updated;
+    document.getElementById("remarks").innerText = data.remarks;
+
+    const badge = document.getElementById("statusBadge");
+    badge.innerText = data.status;
+    badge.className = "status-badge";
+
+    if (data.status === "Pending") badge.classList.add("status-pending");
+    if (data.status === "Approved") badge.classList.add("status-approved");
+    if (data.status === "Rejected") badge.classList.add("status-rejected");
+
+    card.style.display = "block";
+
+  } catch (err) {
+    console.error(err);
+    alert("Server error. Please try again later.");
+  }
+}
+</script>
+
+</body>
+</html>

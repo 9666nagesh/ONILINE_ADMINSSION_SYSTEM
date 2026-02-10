@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Login | RGV Engineering College</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      position: relative;
+    }
+
+    /* Home Button Styling */
+    .home-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      padding: 10px 25px;
+      background: linear-gradient(90deg, #00eaff, #00ffa6);
+      color: #000;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: transform 0.3s, box-shadow 0.3s;
+      border: none;
+      cursor: pointer;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 1000;
+    }
+
+    .home-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 15px rgba(0, 234, 255, 0.4);
+    }
+
+    .home-btn i {
+      font-size: 16px;
+    }
+
+    .login-container {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      padding: 40px 35px;
+      width: 380px;
+      border-radius: 20px;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.6);
+      animation: fadeIn 1s ease;
+    }
+
+    .login-container h2 {
+      text-align: center;
+      margin-bottom: 10px;
+      color: #00eaff;
+    }
+
+    .login-container p {
+      text-align: center;
+      font-size: 14px;
+      margin-bottom: 25px;
+      opacity: 0.8;
+    }
+
+    .input-group {
+      margin-bottom: 18px;
+      position: relative;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 12px 40px 12px 15px;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+      font-size: 14px;
+    }
+
+    .input-group i {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #555;
+    }
+
+    .show-pass {
+      cursor: pointer;
+    }
+
+    .options {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+
+    .options a {
+      color: #00eaff;
+      text-decoration: none;
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 25px;
+      background: linear-gradient(90deg, #00eaff, #00ffa6);
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .login-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .error {
+      margin-top: 15px;
+      text-align: center;
+      color: #ff6b6b;
+      display: none;
+      font-size: 14px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+      .login-container {
+        width: 90%;
+        padding: 30px 25px;
+      }
+      
+      .home-btn {
+        padding: 8px 20px;
+        font-size: 14px;
+        top: 15px;
+        right: 15px;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Home Button -->
+  <a href="/" class="home-btn">
+    <i class="fas fa-home"></i> Home
+  </a>
+
+  <div class="login-container">
+    <h2>Admin Login</h2>
+    <p>RGV Engineering College Admission Portal</p>
+
+    <div class="input-group">
+      <input type="text" id="username" placeholder="Admin Username" />
+      <i class="fas fa-user"></i>
+    </div>
+
+    <div class="input-group">
+      <input type="password" id="password" placeholder="Password" />
+      <i class="fas fa-eye show-pass" onclick="togglePassword()"></i>
+    </div>
+
+    <div class="options">
+      <label><input type="checkbox" /> Remember Me</label>
+      <a href="#">Forgot Password?</a>
+    </div>
+
+    <button class="login-btn" onclick="login()">Login</button>
+
+    <div class="error" id="errorMsg">Invalid Admin Credentials</div>
+  </div>
+
+  <script>
+    function togglePassword() {
+        const pass = document.getElementById('password');
+        pass.type = pass.type === 'password' ? 'text' : 'password';
+    }
+
+    // UPDATED login function
+    async function login() {
+        const username = document.getElementById('username').value;
+        const password = document.getElementById('password').value;
+
+        try {
+            const response = await fetch('/api/admin/login', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ username, password })
+            });
+            
+            const result = await response.json();
+            
+            if(response.ok && result.success) {
+                // Store login status in localStorage for frontend check
+                localStorage.setItem('adminLoggedIn', 'true');
+                // Redirect to admin dashboard
+                window.location.href = '/admin_dash';
+            } else {
+                document.getElementById('errorMsg').style.display = 'block';
+                document.getElementById('errorMsg').textContent = result.error || 'Invalid credentials';
+            }
+        } catch (error) {
+            document.getElementById('errorMsg').style.display = 'block';
+            document.getElementById('errorMsg').textContent = 'Network error. Please try again.';
+        }
+    }
+    
+    // Allow pressing Enter to login
+    document.getElementById('username').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') login();
+    });
+    
+    document.getElementById('password').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') login();
+    });
+</script>
+
+</body>
+</html>

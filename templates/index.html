@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Engineering College | Online Admission System</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      overflow-x: hidden;
+      background-image: url('https://images.unsplash.com/photo-1580582932707-520aed937b7b');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      scroll-behavior: smooth;
+    }
+
+    /* NAVBAR */
+    header {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(10px);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 60px;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 700;
+      color: #00eaff;
+      letter-spacing: 1px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-size: 15px;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .highlight-btn {
+      background: linear-gradient(90deg, #ffdd00, #ff9f00);
+      padding: 8px 16px;
+      border-radius: 20px;
+      color: #000 !important;
+      font-weight: 600;
+      box-shadow: 0 0 15px rgba(255, 200, 0, 0.8);
+      animation: glow 2s infinite;
+    }
+
+    nav ul li a::after {
+      content: '';
+      width: 0;
+      height: 2px;
+      background: #00eaff;
+      position: absolute;
+      left: 0;
+      bottom: -5px;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover::after {
+      width: 100%;
+    }
+
+    nav ul li a:hover {
+      color: #00eaff;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 120px 60px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(120deg, rgba(0,234,255,0.15), rgba(0,255,166,0.15));
+      animation: gradientMove 6s infinite alternate;
+      z-index: 0;
+    }
+
+    .hero > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-text {
+      max-width: 550px;
+      animation: slideLeft 1.2s ease;
+    }
+
+    .hero-text h1 {
+      font-size: 48px;
+      color: #00eaff;
+    }
+
+    .hero-text p {
+      margin: 20px 0;
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    .hero-text button {
+      padding: 12px 30px;
+      border: none;
+      border-radius: 30px;
+      background: linear-gradient(90deg, #00eaff, #00ffa6);
+      color: #000;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .hero-text button:hover {
+      transform: scale(1.1);
+    }
+
+    /* COLLEGE BUILDING */
+    .college {
+      width: 420px;
+      height: 280px;
+      background: #1f3c4d;
+      border-radius: 10px;
+      position: relative;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .college::before {
+      content: '';
+      position: absolute;
+      top: -60px;
+      left: 40px;
+      width: 340px;
+      height: 60px;
+      background: #00eaff;
+      border-radius: 8px 8px 0 0;
+    }
+
+    .windows {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 15px;
+      padding: 30px;
+    }
+
+    .window {
+      height: 25px;
+      background: #00ffa6;
+      border-radius: 4px;
+      animation: blink 3s infinite alternate;
+    }
+
+    /* INFO SECTION */
+    .info {
+      padding: 80px 60px;
+      background: #102733;
+    }
+
+    .info h2 {
+      text-align: center;
+      font-size: 36px;
+      margin-bottom: 50px;
+      color: #00eaff;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      transition: transform 0.4s;
+    }
+
+    .card i {
+      font-size: 40px;
+      color: #00ffa6;
+      margin-bottom: 15px;
+    }
+
+    .card:hover {
+      transform: translateY(-15px);
+    }
+
+    .branches {
+      text-align: center;
+      margin-top: 60px;
+    }
+
+    .branches span {
+      display: inline-block;
+      margin: 10px;
+      padding: 10px 20px;
+      border-radius: 20px;
+      background: linear-gradient(90deg, #00eaff, #00ffa6);
+      color: #000;
+      font-weight: 600;
+      animation: pulse 2s infinite;
+    }
+
+    /* ANIMATIONS */
+    @keyframes slideLeft {
+      from { transform: translateX(-80px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    @keyframes blink {
+      from { opacity: 0.4; }
+      to { opacity: 1; }
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes gradientMove {
+      from { opacity: 0.4; }
+      to { opacity: 0.8; }
+    }
+
+    @keyframes glow {
+      0% { box-shadow: 0 0 10px #ffdd00; }
+      50% { box-shadow: 0 0 25px #ff9f00; }
+      100% { box-shadow: 0 0 10px #ffdd00; }
+    }
+
+    .center-highlight {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      z-index: 2;
+    }
+
+    .center-highlight h1 {
+      font-size: 60px;
+      color: #ffdd00;
+      text-shadow: 0 0 20px rgba(255, 200, 0, 0.8);
+    }
+
+    .center-highlight p {
+      font-size: 20px;
+      margin-top: 10px;
+      color: #fff;
+    }
+      to { opacity: 0.8; }
+    }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 20px;
+      text-align: center;
+      background: #081a22;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header>
+    <nav>
+      <div class="logo">RGV ENGINEERING COLLEGE</div>
+      <ul>
+        <!--<li><a href="#" class="highlight-btn">Admission Registration</a></li>-->
+        <!--<li><a href="#">Home</a></li>-->
+        <li><a href="/admission">About Admission</a></li>
+        <li><a href="/apply_for_admission">Admission Registration</a></li>
+        <li><a href="/application_status">Application Status</a></li>
+<!--        <li><a href="#contact">Contact Us</a></li>-->
+        <li><a href="/contact_us">Contact Us</a></li>
+        <li><a href="/admin_login">Admin Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" style="background: rgba(0,0,0,0.6); backdrop-filter: blur(3px);">
+    <div class="hero-text">
+      <h1>Welcome to RGV Engineering College</h1>
+      <p>
+        A premier institute offering world-class education, excellent placements,
+        innovative research, and industry-oriented programs for future engineers.
+      </p>
+      <button><li><a href="/apply_for_admission">Apply for Admission</button></a></li>
+    </div>
+
+<!--    <div class="college">
+      <div class="windows">
+        <div class="window"><h3>CSE</h3></div><div class="window"></div><div class="window"></div>
+        <div class="window"></div><div class="window"></div><div class="window"></div>
+        <div class="window"></div><div class="window"></div><div class="window"></div>
+        <div class="window"></div><div class="window"></div><div class="window"></div>
+      </div>
+    </div>-->
+  </section>
+
+  <!-- INFO -->
+  <!-- ABOUT COLLEGE -->
+  <section class="info">
+    <h2>About RGV Engineering College</h2>
+    <p style="max-width:900px;margin:0 auto 50px;text-align:center;line-height:1.9;">
+     RGV Engineering College is a leading institute committed to excellence in education, innovation,
+      and research. With industry-focused curriculum, experienced faculty, and state-of-the-art
+      infrastructure, we prepare students to become future-ready engineers and leaders.
+    </p>
+
+    <h2>Why Choose Us?</h2>
+    <h2>Why Choose Us?</h2>
+    <div class="cards">
+      <div class="card">
+        <i class="fas fa-briefcase"></i>
+        <h3>Top Placements</h3>
+        <p>High placement rate with MNCs and startup opportunities.</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-graduation-cap"></i>
+        <h3>Career Focused</h3>
+        <p>Skill-based curriculum with real-world projects.</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-microchip"></i>
+        <h3>Modern Labs</h3>
+        <p>Advanced labs and smart classrooms.</p>
+      </div>
+    </div>
+
+    <div class="branches">
+      <h2>Available Branches</h2>
+      <span>CSE</span>
+      <span>ECE</span>
+      <span>AIML</span>
+      <span>EEE</span>
+      <span>CIVIL</span>
+      <span>MECH</span>
+    </div>
+  </section>
+
+  <!-- STATS SECTION -->
+  <section class="info" style="background:#0b1f29;">
+    <h2>Our Achievements</h2>
+    <div class="cards">
+      <div class="card">
+        <i class="fas fa-user-graduate"></i>
+        <h3>5000+</h3>
+        <p>Successful Graduates</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-building"></i>
+        <h3>300+</h3>
+        <p>Recruiting Companies</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-award"></i>
+        <h3>50+</h3>
+        <p>National Awards</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLACEMENTS SECTION -->
+  <section class="info">
+    <h2>Placements & Careers</h2>
+    <div class="cards">
+      <div class="card">
+        <i class="fas fa-laptop-code"></i>
+        <h3>IT & Software</h3>
+        <p>Top recruiters from IT services, product companies, and startups.</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-industry"></i>
+        <h3>Core Engineering</h3>
+        <p>Excellent placement opportunities in core engineering sectors.</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-rocket"></i>
+        <h3>Higher Studies</h3>
+        <p>Support for GATE, GRE, and international admissions.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAMPUS LIFE -->
+  <section class="info" style="background:#0b1f29;">
+    <h2>Campus Life</h2>
+    <p style="max-width:900px;margin:0 auto 40px;text-align:center;line-height:1.9;">
+      Our vibrant campus offers a perfect blend of academics, innovation, sports, and cultural
+      activities. Students enjoy clubs, hackathons, technical fests, and a collaborative learning
+      environment.
+    </p>
+    <div class="branches">
+      <span>Hackathons</span>
+      <span>Tech Fests</span>
+      <span>Sports</span>
+      <span>Clubs</span>
+      <span>Innovation Labs</span>
+    </div>
+  </section>
+
+  <!-- CONTACT US -->
+  <section class="info" id="contact">
+    <h2>Contact Us</h2>
+    <div class="cards">
+      <div class="card" style="text-align:left;">
+        <h3>Engineering College</h3>
+        <p><i class="fas fa-map-marker-alt"></i> KBHP, Hyderabad, Telangana – 500001</p>
+        <p><i class="fas fa-phone"></i> +91 80966 42208</p>
+        <p><i class="fas fa-phone"></i> +91 77319 01885</p>
+        <p><i class="fas fa-envelope"></i> admissions@RGV.engineeringcollege.edu</p>
+        <p><i class="fas fa-clock"></i> Mon – Sat : 9:00 AM – 5:00 PM</p>
+      </div>
+
+  </section>
+
+  <footer>
+    © 2025 RGV Engineering College | Online Admission System
+  </footer>
+
+</body>
+</html>

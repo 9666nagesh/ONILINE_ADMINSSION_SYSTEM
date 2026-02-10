@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B.Tech Admission Registration | RGV Engineering College</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{
+margin:0;min-height:100vh;
+background:linear-gradient(135deg,#203a43,#2c5364);
+color:#fff;display:flex;align-items:center;justify-content:center
+}
+.container{
+width:100%;max-width:1150px;
+background:rgba(0,0,0,0.35);
+padding:50px;border-radius:25px;
+box-shadow:0 20px 60px rgba(0,0,0,.4)
+}
+h1{text-align:center;color:#ffdd00;margin-bottom:35px}
+
+.required{color:#ff4d4d;font-weight:bold}
+
+.steps{display:flex;justify-content:space-between;margin-bottom:35px}
+.step{text-align:center;flex:1;position:relative}
+.step::after{
+content:'';position:absolute;top:20px;right:-50%;
+width:100%;height:2px;background:#666
+}
+.step:last-child::after{display:none}
+.circle{
+width:42px;height:42px;border-radius:50%;
+background:#666;margin:auto;line-height:42px;font-weight:600
+}
+.step.active .circle{background:#00ffd5;color:#000}
+
+.form-step{display:none}
+.form-step.active{display:block}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:22px
+}
+label{font-size:14px}
+input,select,textarea{
+width:100%;padding:13px;border-radius:14px;border:none
+}
+textarea{resize:none;height:120px}
+.full{grid-column:span 3}
+
+.buttons{
+display:flex;justify-content:space-between;margin-top:40px
+}
+button{
+padding:14px 40px;border:none;border-radius:30px;
+font-weight:600;font-size:16px;cursor:pointer
+}
+.next{background:linear-gradient(90deg,#00eaff,#00ffa6)}
+.prev{background:#00ffd5;color:#000}
+
+.success{text-align:center;font-size:22px;color:#00ffa6}
+
+.home-btn{
+position:fixed;top:20px;right:30px;
+padding:10px 22px;
+background:linear-gradient(90deg,#00eaff,#00ffa6);
+color:#000;text-decoration:none;
+font-weight:600;border-radius:25px
+}
+
+/* Validation styles */
+input:invalid, select:invalid {
+    border: 2px solid #ff4d4d;
+}
+input:valid, select:valid {
+    border: 2px solid #00ffa6;
+}
+</style>
+</head>
+
+<body>
+
+<a href="/" class="home-btn">Home</a>
+
+<div class="container">
+<h1>B.Tech Admission Registration</h1>
+
+<div class="steps">
+<div class="step active"><div class="circle">1</div><p>Details</p></div>
+<div class="step"><div class="circle">2</div><p>Academics</p></div>
+<div class="step"><div class="circle">3</div><p>Documents</p></div>
+<div class="step"><div class="circle">4</div><p>Confirmation</p></div>
+</div>
+
+<!-- STEP 1 -->
+<div class="form-step active">
+<div class="grid">
+
+<div class="full"><h3>Applicant Personal Details</h3></div>
+
+<div>
+<label>Full Name <span class="required">*</span></label>
+<input type="text" id="fullName" required pattern="[A-Za-z\s]+" title="Only alphabets and spaces are allowed">
+</div>
+
+<div>
+<label>Gender <span class="required">*</span></label>
+<select id="gender" required>
+<option value="">Select</option>
+<option>Male</option><option>Female</option>
+<option>Other</option>
+</select>
+</div>
+
+<div>
+<label>Date of Birth <span class="required">*</span></label>
+<input type="date" id="dob" required max="">
+</div>
+
+<div>
+<label>Nationality <span class="required">*</span></label>
+<select id="nationality" required>
+<option value="">Select</option>
+<option>Indian</option>
+<option>Other</option>
+</select>
+</div>
+
+<div>
+<label>Aadhaar Number <span class="required">*</span></label>
+<input type="text" id="aadhaar" required pattern="\d{12}" title="Must be exactly 12 digits" maxlength="12" minlength="12">
+</div>
+
+<div>
+<label>Mobile Number <span class="required">*</span></label>
+<input type="tel" id="mobile" required pattern="\d{10}" title="Must be exactly 10 digits" maxlength="10" minlength="10">
+</div>
+
+<div>
+<label>Email <span class="required">*</span></label>
+<input type="email" id="email" required pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}" title="Enter a valid email address">
+</div>
+
+<div>
+<label>Parent Mobile <span class="required">*</span></label>
+<input type="tel" id="parentMobile" required pattern="\d{10}" title="Must be exactly 10 digits" maxlength="10" minlength="10">
+</div>
+
+<div class="full">
+<label>Permanent Address <span class="required">*</span></label>
+<textarea id="address" required></textarea>
+</div>
+
+<div class="full"><h3>Parent / Guardian Details</h3></div>
+
+<div>
+<label>Father Name <span class="required">*</span></label>
+<input type="text" id="fatherName" required pattern="[A-Za-z\s]+" title="Only alphabets and spaces are allowed">
+</div>
+
+<div>
+<label>Mother Name <span class="required">*</span></label>
+<input type="text" id="motherName" required pattern="[A-Za-z\s]+" title="Only alphabets and spaces are allowed">
+</div>
+
+<div>
+<label>Annual Income <span class="required">*</span></label>
+<input type="number" id="annualIncome" required min="0" step="1000">
+</div>
+
+</div>
+</div>
+
+<!-- STEP 2 -->
+<div class="form-step">
+<div class="grid">
+
+<div class="full"><h3>SSC Details</h3></div>
+<div><label>SSC Board <span class="required">*</span></label><input type="text" id="sscBoard" required></div>
+<div><label>SSC Hall Ticket No <span class="required">*</span></label><input type="text" id="sscRollNo" required></div>
+<div><label>SSC Year of Passing <span class="required">*</span></label><input type="number" id="sscYear" required min="1900" max="2099" step="1"></div>
+
+<div class="full"><h3>Inter / Diploma Details</h3></div>
+<div><label>Board / University <span class="required">*</span></label><input type="text" id="interBoard" required></div>
+<div><label>Hall Ticket No <span class="required">*</span></label><input type="text" id="interRollNo" required></div>
+<div><label>Year of Passing <span class="required">*</span></label><input type="number" id="interYear" required min="1900" max="2099" step="1"></div>
+
+<div class="full"><h3>Branch Preference</h3></div>
+<div class="full">
+<select id="branch" required>
+<option value="">Select Branch</option>
+<option value="CSE">Computer Science and Engineering (CSE)</option>
+<option value="AIML">Artificial Intelligence and Machine Learning (AIML)</option>
+<option value="ECE">Electronics and Communication Engineering (ECE)</option>
+<option value="EEE">Electrical and Electronics Engineering (EEE)</option>
+<option value="MECH">Mechanical Engineering (MECH)</option>
+<option value="CIVIL">Civil Engineering (CIVIL)</option>
+</select>
+</div>
+
+</div>
+</div>
+
+<!-- STEP 3 -->
+<div class="form-step">
+<div class="grid">
+<div><label>Photo <span class="required">*</span></label><input type="file" id="photo" required accept="image/*"></div>
+<div><label>Signature <span class="required">*</span></label><input type="file" id="signature" required accept="image/*"></div>
+<div><label>SSC Marksheet <span class="required">*</span></label><input type="file" id="sscMarksheet" required accept=".pdf,.jpg,.jpeg,.png"></div>
+<div><label>Inter Marksheet <span class="required">*</span></label><input type="file" id="interMarksheet" required accept=".pdf,.jpg,.jpeg,.png"></div>
+<div><label>Aadhaar PDF <span class="required">*</span></label><input type="file" id="aadhaarPdf" required accept=".pdf,.jpg,.jpeg,.png"></div>
+
+<div class="full">
+<label>
+<input type="checkbox" id="declaration" required>
+I declare all details are correct. <span class="required">*</span>
+</label>
+</div>
+</div>
+</div>
+
+<!-- STEP 4 -->
+<div class="form-step">
+<div class="success">
+🎉 Registration Successful<br><br>
+Application ID: <strong id="finalAppId"></strong>
+</div>
+</div>
+
+<div class="buttons">
+<button class="prev" onclick="changeStep(-1)">Previous</button>
+<button class="next" onclick="nextStep()">Next</button>
+</div>
+
+</div>
+
+<script>
+let currentStep = 0;
+const steps = document.querySelectorAll('.form-step');
+const icons = document.querySelectorAll('.step');
+
+function showStep(step) {
+    steps.forEach((s, i) => {
+        s.classList.toggle('active', i === step);
+        icons[i].classList.toggle('active', i <= step);
+    });
+}
+
+async function nextStep() {
+    if (!validateStep(currentStep)) return;
+
+    if (currentStep === 2) {
+
+    const confirmSubmit = confirm(
+        "Are you sure all the details entered are correct?\n\nOnce submitted, you cannot edit them."
+    );
+
+    if (!confirmSubmit) {
+        return;
+    }
+
+    await submitApplication();
+    currentStep++;
+    showStep(currentStep);
+    document.querySelector('.next').style.display = 'none';
+    document.querySelector('.prev').style.display = 'none';
+    return;
+}
+
+    currentStep++;
+    showStep(currentStep);
+}
+
+function changeStep(step) {
+    const newStep = currentStep + step;
+
+    if (newStep < 0 || newStep >= steps.length) {
+        return; // prevent invalid steps
+    }
+
+    currentStep = newStep;
+    showStep(currentStep);
+}
+
+
+function validateStep(stepIndex) {
+    const fields = steps[stepIndex].querySelectorAll("input,select,textarea");
+
+    for (let f of fields) {
+
+        // Checkbox validation
+        if (f.type === "checkbox" && f.required && !f.checked) {
+            alert("Please agree to the declaration before proceeding");
+            return false;
+        }
+
+        // File validation
+        if (f.type === "file" && f.required && f.files.length === 0) {
+            alert("Please upload all required documents");
+            return false;
+        }
+
+        // Normal fields
+        if (f.required && !f.value && f.type !== "checkbox" && f.type !== "file") {
+            alert("Please fill all required fields");
+            return false;
+        }
+    }
+
+    return true;
+}
+
+
+async function submitApplication() {
+    const fd = new FormData();
+
+    // Step 1
+    fd.append("fullName", fullName.value);
+    fd.append("gender", gender.value);
+    fd.append("dob", dob.value);
+    fd.append("nationality", nationality.value);
+    fd.append("aadhaar", aadhaar.value);
+    fd.append("mobile", mobile.value);
+    fd.append("email", email.value);
+    fd.append("parentMobile", parentMobile.value);
+    fd.append("address", address.value);
+    fd.append("fatherName", fatherName.value);
+    fd.append("motherName", motherName.value);
+    fd.append("annualIncome", annualIncome.value);
+
+    // Step 2
+    fd.append("sscBoard", sscBoard.value);
+    fd.append("sscRollNo", sscRollNo.value);
+    fd.append("sscYear", sscYear.value);
+    fd.append("interBoard", interBoard.value);
+    fd.append("interRollNo", interRollNo.value);
+    fd.append("interYear", interYear.value);
+    fd.append("branch", branch.value);
+
+    // Step 3
+    fd.append("photo", photo.files[0]);
+    fd.append("signature", signature.files[0]);
+    fd.append("sscMarksheet", sscMarksheet.files[0]);
+    fd.append("interMarksheet", interMarksheet.files[0]);
+    fd.append("aadhaarPdf", aadhaarPdf.files[0]);
+
+    const res = await fetch("/api/apply", { method:"POST", body: fd });
+    const data = await res.json();
+
+    if (data.success) {
+        finalAppId.innerText = data.application_id;
+    } else {
+        alert("Submission failed");
+    }
+}
+
+showStep(currentStep);
+</script>
+
+
+
+</body>
+</html>
