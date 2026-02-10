@@ -6,8 +6,6 @@ from reportlab.pdfgen import canvas
 
 app = Flask(__name__)
 # ---------- FILE UPLOAD CONFIG ----------
-app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024  # 5 MB total
-app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
 
 app.secret_key = "rgv_admission_secret"
 
@@ -15,6 +13,12 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATABASE = os.path.join(BASE_DIR, "database.db")
 UPLOAD_FOLDER = os.path.join(BASE_DIR, "static", "uploads")
 PDF_FOLDER = os.path.join(BASE_DIR, "static", "pdfs")
+
+
+app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024  # 5 MB total
+app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
+
+
 
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 os.makedirs(PDF_FOLDER, exist_ok=True)
